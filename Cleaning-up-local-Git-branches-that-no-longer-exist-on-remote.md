@@ -11,3 +11,9 @@ Next, you can identify and delete local branches that no longer exist on the rem
 **Using Bash**
 
 `git branch -vv | grep 'gone]' | awk '{print }' | xargs git branch -D`
+
+**Here’s what each part of the command does:**
+* git branch -vv lists all local branches with their remote tracking status.
+* Where-Object { $_ -match 'gone\]' } filters the branches that are marked as gone.
+* ForEach-Object { $_.Trim().Split()[0] } extracts the branch names.
+* ForEach-Object { git branch -D $_ } deletes each identified branch forcefully.
